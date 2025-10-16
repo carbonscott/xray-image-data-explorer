@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xray-explorer"
+version = "0.1.0"
+description = "HuggingFace-like explorer for X-ray diffraction datasets (ZARR + DuckDB)"
+readme = "README.md"
+requires-python = ">=3.8"
+authors = [
+    {name = "LCLS Data Systems"}
+]
+dependencies = [
+    "zarr>=2.13.0",
+    "duckdb>=0.9.0",
+    "pandas>=1.5.0",
+    "pyarrow>=10.0.0",
+    "numpy>=1.23.0",
+    "streamlit>=1.28.0",
+    "matplotlib>=3.7.0",
+    "joblib>=1.3.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/lcls/xray-explorer"
+Documentation = "https://github.com/lcls/xray-explorer/blob/main/docs/DESIGN.md"
+
+[project.scripts]
+xray-index = "xray_explorer.indexer:main"
+xray-ui = "xray_explorer.cli:launch_ui"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["xray_explorer*"]
